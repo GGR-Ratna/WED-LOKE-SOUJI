@@ -562,40 +562,7 @@
         <span class="brand-dot"></span>
         <span>Lokesh  &amp; Sowjanya • 20 FEB 2027</span>
       </div>
-      <div class="<div class="<div class="top-controls">
-
-    <button id="btnAutoPlay" class="btn-royal" type="button">
-        <span>▶</span>
-        <span id="autoPlayLabel">3D Auto-Tour</span>
-    </button>
-
-    <button id="btnChime" class="btn-royal" type="button">
-        <span>🔔</span>
-        <span id="chimeLabel">Temple Ambience</span>
-    </button>
-
-    <!-- Add Song Button -->
-    <label class="btn-royal" for="songInput">
-        <span>🎵</span>
-        <span id="songLabel">Add Song</span>
-    </label>
-
-    <input id="songInput"
-           type="file"
-           accept="audio/*"
-           style="display:none" />
-
-    <!-- Play / Pause Wedding Music Button -->
-    <button id="btnMusic" class="btn-royal" type="button">
-        🎵 Play Wedding Music
-    </button>
-
-    <button class="btn-royal" type="button">
-        <span>✨</span>
-        <span>Created by RATNA</span>
-    </button>
-
-</div>">      <button id="btnAutoPlay" class="btn-royal" type="button">         <span>▶</span>         <span id="autoPlayLabel">3D Auto-Tour</span>     </button>      <button id="btnChime" class="btn-royal" type="button">         <span>🔔</span>         <span id="chimeLabel">Temple Ambience</span>     </button>      <!-- Add Song Button -->     <label class="btn-royal" for="songInput">         <span>🎵</span>         <span id="songLabel">Add Song</span>     </label>      <input id="songInput"            type="file"            accept="audio/*"            style="display:none" />      <!-- Play / Pause Wedding Music Button -->     <button id="btnMusic" class="btn-royal" type="button">         🎵 Play Wedding Music     </button>      <button class="btn-royal" type="button">         <span>✨</span>         <span>Created by RATNA</span>     </button>  </div>">
+      <div class="top-controls">
         <button id="btnAutoPlay" class="btn-royal" type="button" title="Toggle 3D Auto-Tour">
           <span>▶</span><span id="autoPlayLabel">3D Auto-Tour</span>
         </button>
@@ -1030,7 +997,8 @@
         chimeLabel.textContent = 'Ambience On';
         showToast('Sacred temple chime playing');
       });
-      const songInput = document.getElementById('songInput'); const customAudio = document.getElementById('customAudio'); const songLabel = document.getElementById('songLabel'); const btnMusic = document.getElementById('btnMusic');  // Play or pause the default wedding song btnMusic.addEventListener('click', async () => {     try {         if (customAudio.paused) {             await customAudio.play();              btnMusic.textContent = '⏸ Pause Wedding Music';             songLabel.textContent = 'Playing Song';              showToast('Wedding music is playing!');         } else {             customAudio.pause();              btnMusic.textContent = '🎵 Play Wedding Music';             songLabel.textContent = 'Add Song';              showToast('Wedding music paused');         }     } catch (error) {         console.error('Audio error:', error);          showToast('Unable to play. Check the audio file and format.');     } });  // Allow users to select another song songInput.addEventListener('change', async (e) => {     const file = e.target.files?.[0];      if (!file) return;      if (!file.type.startsWith('audio/')) {         showToast('Please select a valid audio file.');         return;     }      const url = URL.createObjectURL(file);      customAudio.src = url;      try {         await customAudio.play();          btnMusic.textContent = '⏸ Pause Wedding Music';         songLabel.textContent = 'Playing Song';          showToast('Your selected wedding song is playing!');     } catch (error) {         console.error('Audio playback error:', error);          showToast('Unable to play selected song.');     } });  // Keep button text synchronized customAudio.addEventListener('pause', () => {     btnMusic.textContent = '🎵 Play Wedding Music'; });  customAudio.addEventListener('play', () => {     btnMusic.textContent = '⏸ Pause Wedding Music'; });  customAudio.addEventListener('error', () => {     console.error('Audio file could not be loaded:', customAudio.error); });
+
+      const songInput = document.getElementById('songInput');
 const customAudio = document.getElementById('customAudio');
 const songLabel = document.getElementById('songLabel');
 
