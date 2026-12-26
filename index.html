@@ -816,7 +816,8 @@
   </div>
 
   <audio id="customAudio" loop preload="auto">
-  <source src="123.mp3" type="audio/mpeg">
+    <source src="./123.mp3" type="audio/mpeg">
+    Your browser does not support audio.
 </audio>
   <div class="toast" id="toast"></div>
 
@@ -995,21 +996,34 @@
       });
 
       const songInput = document.getElementById('songInput');
-      const customAudio = document.getElementById('customAudio');
-      const songLabel = document.getElementById('songLabel');
+const customAudio = document.getElementById('customAudio');
+const songLabel = document.getElementById('songLabel');
 
-      songInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const url = URL.createObjectURL(file);
-        customAudio.src = url;
-        customAudio.play().then(() => {
-          songLabel.textContent = 'Playing Song';
-          showToast('Playing: ' + file.name);
-        }).catch(() => {
-          showToast('Song loaded — tap again if blocked');
-        });
-      });
+songInput.addEventListener('change', async (e) => {
+
+    const file = e.target.files && e.target.files[0];
+
+    if (!file) return;
+
+    const url = URL.createObjectURL(file);
+
+    customAudio.src = url;
+    customAudio.load();
+
+    try {
+        await customAudio.play();
+
+        songLabel.textContent = 'Playing Song';
+
+        showToast('Wedding music is playing!');
+
+    } catch (error) {
+
+        console.error('Audio playback error:', error);
+
+        showToast('Unable to play audio. Please try again.');
+    }
+});
 
       const canvas = document.getElementById('particles');
       const ctx = canvas.getContext('2d');
